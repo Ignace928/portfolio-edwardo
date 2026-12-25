@@ -1,6 +1,5 @@
 "use client"
 
-import SnowParticles from "@/components/features/ParticleContainer"
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card"
 import { crazy } from "./page"
 import Link from "next/link"
@@ -10,7 +9,6 @@ import { ArrowUpRightFromSquareIcon } from "lucide-react"
 export default function PagaNotFund(){
     return(
         <div className="text-center w-full">
-            <SnowParticles />
             <div className="mt-50 flex flex-col gap-4 items-center justify-center">
                 <Card className="top-5 w-1/2">
                     <CardContent className="h-40 flex flex-col gap-2">

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { section as sectionList } from "@/lib/me";
+import { SECTIONS } from "@/core/constants";
 
 
 export const SectionSpy = () => {
@@ -25,7 +25,7 @@ export const SectionSpy = () => {
 
         const observer = new IntersectionObserver(observerCall, observerOption)
 
-        sectionList.forEach(s => {
+        SECTIONS.forEach(s => {
             const element = document.getElementById(s.id);
             if(element) observer.observe(element);
         });
@@ -51,7 +51,7 @@ export const SectionSpy = () => {
     }
     return(
         <nav className="hidden md:flex flex-col gap-8">
-        {sectionList.map((s) => {
+        {SECTIONS.map((s) => {
             const isActive = activeSection === s.id;
 
             return (

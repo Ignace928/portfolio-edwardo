@@ -1,13 +1,11 @@
 "use client"
 
 import React from "react"
-import { motion, useAnimationControls } from "framer-motion"
+import { motion } from "framer-motion"
 type props={
     children: React.ReactNode
 }
 export const SuperMarquee=({children}:props) => {
-    const control = useAnimationControls()
-    
     return(
         <div className="container overflow-hidden mx-auto">
             <div className="flex">

@@ -1,29 +1,23 @@
 import { MetadataRoute } from "next";
+import { projets } from "@/core/data";
+import { SITE_URL } from "@/core/constants";
 
-export default function robots():MetadataRoute.Sitemap{
-    const baseURL="https://edwardo-portfolio.netlify.app"
-    return[
-        {
-            url: baseURL,
-            lastModified: new Date(),
-            changeFrequency:"yearly",
-            priority:1
-        }
-    ]
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseURL = SITE_URL;
+  const projectUrls = projets.map((projet) => ({
+    url: `${baseURL}/projets/${projet.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [
+    {
+      url: baseURL,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 1,
+    },
+    ...projectUrls,
+  ];
 }
-
-/*
-rules:[
-    {
-        userAgent:"*",//<--- TOUT LES AGENTS
-        allow:"/",
-        disallow:["/security", "/api/"]
-    },
-    {
-        userAgent:"Googlebot",
-        allow:"/",
-        disallow:["/security", "/api/"]
-    },
-]
-    
-*/

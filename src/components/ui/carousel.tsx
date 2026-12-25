@@ -95,7 +95,10 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
+    // Defer initial call to avoid synchronous setState in effect
+    requestAnimationFrame(() => {
+      onSelect(api)
+    })
     api.on("reInit", onSelect)
     api.on("select", onSelect)
 

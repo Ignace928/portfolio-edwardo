@@ -1,53 +1,102 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Card } from "../ui/card";
+"use client";
 
-type AnimatedProfileProps = {
-  scrollContainer: React.RefObject<HTMLDivElement | null>;
+import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.1,
+    },
+  },
 };
 
-export default function AnimatedProfile({ scrollContainer }: AnimatedProfileProps) {
-  const { scrollY } = useScroll({
-  container: scrollContainer,
-});
+const imageVariants: Variants = {
+  hidden: { opacity: 0, y: 20, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 100,
+      damping: 20,
+    },
+  },
+};
 
-const opacity = useTransform(
-  scrollY,
-  [0, 120],
-  [1, 0],
-);
+const textVariants: Variants = {
+  hidden: { opacity: 0, x: 20 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: "spring",
+      stiffness: 100,
+      damping: 20,
+    },
+  },
+};
 
-const scale = useTransform(
-  scrollY,
-  [0, 120],
-  [1, 0],
-);
+export default function AnimatedProfile() {
+  const { scrollYProgress } = useScroll();
 
-const top = useTransform(
-  scrollY,
-  [0, 120],
-  [0, -100],
-);
+  // Animation de scroll pour l'IMAGE uniquement : rapetisse de 1 à 0 entre 0% et 15%
+  const imageScale = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+
+  // Animation de scroll pour le TEXTE uniquement : monte vers le haut (-80px) et s'estompe (1 -> 0)
+  const textY = useTransform(scrollYProgress, [0, 0.15], [0, -80]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+
+  // Masque tout le conteneur une fois que les deux animations sont terminées à 15%
+  const visibility = useTransform(scrollYProgress, (value) =>
+    value >= 0.15 ? "hidden" : "visible"
+  );
 
   return (
     <motion.div
-      style={{ opacity }}
-      className="sticky top-0 z-10"
+      style={{ visibility }}
+      className="relative z-10 pointer-events-none flex flex-col md:flex-row items-center justify-center gap-6 px-4"
     >
-      <Card className="flex flex-col md:flex-row items-center justify-start gap-4 p-6 md:p-8 rounded-[0_0_80px_2px] shadow-[0_4px_5px_var(--color-primary)] overflow-hidden h-full">
-        <motion.div style={{ scale }}>
-          <div
-            className="rounded-full h-32 w-32 xs:h-30 xs:w-30 md:h-45 md:w-45 bg-cover bg-center border-2 border-t-0 border-primary shrink-0"
-            style={{ backgroundImage: "url(/ssdfh65984324sqsdfizdopi9556.jpg)" }}
-          />
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-4xl"
+      >
+        {/* 1. Wrapper de scroll pour l'IMAGE (zoom arrière / scale) */}
+        <motion.div style={{ scale: imageScale }} className="flex-shrink-0">
+          {/* Wrapper d'entrée au chargement */}
+          <motion.div variants={imageVariants} className="relative">
+            <div
+              className="absolute inset-0 rounded-full border-4 border-primary shadow-[0_0_20px_var(--color-primary)]"
+              style={{ padding: "4px" }}
+            />
+            <img
+              src="/ssdfh65984324sqsdfizdopi9556.jpg"
+              alt="Edwardo Ignace"
+              className="relative rounded-full object-cover border-4 border-primary shadow-[0_0_20px_var(--color-primary)]"
+              style={{
+                width: "200px",
+                height: "200px",
+              }}
+            />
+          </motion.div>
         </motion.div>
 
-        <motion.h1
-          style={{ y: top }}
-          className="font-bold text-lg md:text-2xl leading-tight text-center flex-1"
-        >
-          RAHARIMALALA Santatry Ny Aina Edwardo Ignace
-        </motion.h1>
-      </Card>
+        {/* 2. Wrapper de scroll pour le TEXTE (déplacement vers le haut + opacité) */}
+        <motion.div style={{ y: textY, opacity: textOpacity }} className="flex-1">
+          {/* Wrapper d'entrée au chargement */}
+          <motion.div variants={textVariants}>
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight text-center md:text-left">
+              RAHARIMALALA<br />
+              Santatry Ny Aina Edwardo Ignace
+            </h1>
+          </motion.div>
+        </motion.div>
+      </motion.div>
     </motion.div>
   );
 }
