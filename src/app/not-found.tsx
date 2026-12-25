@@ -5,10 +5,13 @@ import { crazy } from "./page"
 import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { ArrowUpRightFromSquareIcon } from "lucide-react"
+import SnowParticles from "@/components/features/ParticleContainer"
 
 export default function PagaNotFund(){
     return(
         <div className="text-center w-full">
+            <SnowParticles/>
+
             <div className="mt-50 flex flex-col gap-4 items-center justify-center">
                 <Card className="top-5 w-1/2">
                     <CardContent className="h-40 flex flex-col gap-2">

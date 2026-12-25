@@ -7,6 +7,7 @@ import { LettersPullUp } from "./LetterPullup";
 import { ProjectCard } from "./ProjectCard";
 import { projets } from "@/core/data";
 import { ArrowRight, Github, ExternalLink, Code, Database, Layers } from "lucide-react";
+import { ImageLightbox } from "./ImageLightbox";
 
 export function ExperienceSection() {
   const allProjects = [
@@ -92,6 +93,7 @@ export function ExperienceSection() {
           </Button>
         </motion.div>
       </div>
+      <ImageLightbox/>
     </section>
   );
 }

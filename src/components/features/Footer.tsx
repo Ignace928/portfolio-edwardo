@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, ExternalLink, Heart } from "lucide-react";
 import { writer } from "@/app/layout";
+import Link from "next/link";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -33,7 +34,7 @@ export function Footer() {
           {/* Right: Social links */}
           <div className="flex items-center justify-center md:justify-end gap-3">
             <a
-              href="https://github.com/EdwardoIgnace"
+              href="https://github.com/Ignace928"
               target="_blank"
               rel="noopener noreferrer"
               className="group p-2.5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 text-muted-foreground/60 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
@@ -41,7 +42,7 @@ export function Footer() {
             >
               <Github className="w-5 h-5" />
             </a>
-            <a
+            {/* <a
               href="https://linkedin.com/in/edwardo-ignace"
               target="_blank"
               rel="noopener noreferrer"
@@ -49,21 +50,22 @@ export function Footer() {
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
-            </a>
+            </a> */}
             <a
-              href="mailto:edwardo.ignace@example.com"
+              href="mailto:edwardoignace74@gmail.com"
               className="group p-2.5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 text-muted-foreground/60 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
               aria-label="Email"
             >
               <Mail className="w-5 h-5" />
             </a>
-            <a
-              href="#"
-              className="group p-2.5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 text-muted-foreground/60 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
-              aria-label="Portfolio en ligne"
+            <Link
+              href="/tools"
+              className="group inline-flex items-center justify-center p-2.5 rounded-xl bg-card/50 backdrop-blur-sm border border-border/50 text-muted-foreground/60 hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
+              aria-label="Outils en ligne"
             >
+              {/* Votre icône ou texte ici */}
               <ExternalLink className="w-5 h-5" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -74,7 +76,7 @@ export function Footer() {
         <p className="text-xs text-center text-muted-foreground/50">
           Développé avec Next.js 15, React 19, Tailwind CSS v4 & Framer Motion
           <br />
-          Hébergé sur Vercel • Open source sur GitHub
+          Hébergé sur Netlify • Open source sur GitHub
         </p>
       </div>
     </motion.footer>

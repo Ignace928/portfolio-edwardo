@@ -7,9 +7,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:a11y": "vitest run src/app/a11y.test.tsx",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -7,20 +7,21 @@ import { MyStackCard } from "./MyStackCard";
 import { SendButton } from "./SendMotion";
 import { skills } from "@/core/data";
 import { Download, Sparkles, Layers, Code, Database, Server, Globe } from "lucide-react";
+import { InteractiveMarquee, SuperMarquee } from "./CoolMarquee";
 
-const skillIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  "JavaScript / TypeScript": Code,
-  "Node.js": Server,
-  "React": Code,
-  "Next.js": Globe,
-  "Tailwind CSS": Sparkles,
-  "Bootstrap": Sparkles,
-  "Docker": Layers,
-  "Cube.js": Database,
-  "Python": Code,
-  "C++": Code,
-  "Java": Code,
-};
+// const skillIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+//   "JavaScript / TypeScript": Code,
+//   "Node.js": Server,
+//   "React": Code,
+//   "Next.js": Globe,
+//   "Tailwind CSS": Sparkles,
+//   "Bootstrap": Sparkles,
+//   "Docker": Layers,
+//   "Cube.js": Database,
+//   "Python": Code,
+//   "C++": Code,
+//   "Java": Code,
+// };
 
 export function StackSection() {
   const categories = [
@@ -60,32 +61,38 @@ export function StackSection() {
       <div className="w-full max-w-5xl">
         <div className="space-y-10">
           {categories.map((category, catIndex) => (
-            <motion.div
-              key={category.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: catIndex * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              <h3 className="text-lg font-semibold text-foreground/80 mb-6 flex items-center gap-2 pb-3 border-b border-border/50">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                {category.name}
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill.tech}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.4, delay: catIndex * 0.15 + skillIndex * 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
+              <motion.div
+                key={category.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.5, delay: catIndex * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
+              >
+                <h3 className="text-lg font-semibold text-foreground/80 mb-6 flex items-center gap-2 pb-3 border-b border-border/50">
+                  <span className="w-2 h-2 rounded-full bg-primary" />
+                  {category.name}
+                </h3>
+
+                {category.skills.length < 2 ? (
+                  <div className="w-full sm:w-[300px]">
+                    <MyStackCard stack={category.skills[0]} />
+                  </div>
+                ) : (
+                  <InteractiveMarquee
+                    duration={30}
+                    direction={catIndex % 2 === 0 ? "left" : "right"}
+                    pauseOnHover
                   >
-                    <MyStackCard stack={skill} />
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                    {category.skills.map((skill) => (
+                      <div key={skill.tech} className="w-[260px] sm:w-[300px] shrink-0">
+                        <MyStackCard stack={skill} />
+                      </div>
+                    ))}
+                  </InteractiveMarquee>
+                )}
+              </motion.div>
+            ))}
+
         </div>
 
         {/* Download CV */}

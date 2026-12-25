@@ -20,8 +20,9 @@ import {
 } from "../ui/carousel";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Code, Database, Layers, Zap } from "lucide-react";
+import { Github, ExternalLink, Code, Database, Layers, Zap, Maximize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLightboxStore } from "@/store/useLightBoxStores";
 
 type ProjectCardProps = {
   title: string;
@@ -36,23 +37,32 @@ export function ProjectCard({
   images,
   footer,
 }: ProjectCardProps) {
+  const openLightbox = useLightboxStore((state) => state.openLightbox);
   return (
     <Card className="w-full md:max-w-[400px] lg:max-w-[800px] flex flex-col overflow-hidden bg-card/60 backdrop-blur-sm border border-border/50 hover:border-primary/30 hover:shadow-xl transition-all duration-300 h-full">
       {/* Carousel */}
       {images.length > 0 && (
         <div className="relative w-full aspect-video overflow-hidden bg-muted/50">
-          <Carousel className="w-full h-full">
-            <CarouselContent>
+          {/* Ajout de "grid" pour propager h-full au wrapper interne overflow-hidden */}
+          <Carousel className="w-full h-full grid">
+            <CarouselContent className="h-full ml-0">
               {images.map((img, index) => (
-                <CarouselItem key={index} className="h-full">
-                  <div className="relative w-full h-full">
+                <CarouselItem key={index} className="h-full pl-0">
+                  <div
+                    onClick={() => openLightbox(title, images, index)}
+                    className="group relative w-full h-full cursor-zoom-in"
+                  >
                     <Image
                       src={img}
                       alt={`${title} - Capture ${index + 1}`}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
+                    {/* Indicateur visuel discret au survol */}
+                    <div className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+                      <Maximize2 className="w-4 h-4" />
+                    </div>
                   </div>
                 </CarouselItem>
               ))}
@@ -60,24 +70,9 @@ export function ProjectCard({
             <CarouselPrevious className="left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-card/80 backdrop-blur-sm border border-border/50 hover:bg-card hover:border-primary/30 transition-all" />
             <CarouselNext className="right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-card/80 backdrop-blur-sm border border-border/50 hover:bg-card hover:border-primary/30 transition-all" />
           </Carousel>
-
-          {/* Image counter */}
-          {images.length > 1 && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
-              {images.map((_, i) => (
-                <motion.button
-                  key={i}
-                  initial={{ scale: 0.8 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: i * 0.05, type: "spring" }}
-                  className="w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-colors"
-                  aria-label={`Aller à l'image ${i + 1}`}
-                />
-              ))}
-            </div>
-          )}
         </div>
       )}
+
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-5 md:p-6">

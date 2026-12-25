@@ -8,7 +8,7 @@ import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "edwardoignace74@gmail.com", href: "mailto:edwardoignace74@gmail.com" },
-  { icon: MapPin, label: "Localisation", value: "ANTANANARIVO: ", href: "" },
+  { icon: MapPin, label: "Localisation", value: "Lot II C 58 Ter A Ankadinandrina ANTANANARIVO", href: "" },
   { icon: Phone, label: "Téléphone", value: "+261 38 46 093 55", href: "tel:+261384609355" },
   { icon: Github, label: "GitHub", value: "Ignace928", href: "https://github.com/Ignace928" },
 ];

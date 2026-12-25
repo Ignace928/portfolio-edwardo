@@ -38,10 +38,8 @@ export default function ContainerClient() {
 
   return (
     <div className="min-h-screen mx-4 md:mx-0">
-      <HeroSection />
       <AnimatedProfile />
-      {/* Espace de 100vh pour laisser le profil visible seul tout en haut avant de scroller */}
-      {/* <div className="h-screen w-full" /> */}
+      <HeroSection />
       <StickyNavigation onScrollToSection={scrollToSection} />
       <ParcoursSection />
       <ExperienceSection />

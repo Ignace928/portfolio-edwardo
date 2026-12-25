@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { TypingNoStep } from "./Typing";
+import { TypingStep } from "./Typing";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -47,11 +47,19 @@ export function HeroSection() {
 
         {/* Zone d'affichage de l'écran */}
         <div className="flex items-center justify-center min-h-[220px] md:min-h-[260px] px-6 py-10 md:px-12 md:py-14 text-left">
-          <TypingNoStep
-            message="Passionné par le développement web et desktop, je conçois des applications modernes, performantes et centrées sur l'expérience utilisateur."
-            styling="text-lg md:text-2xl lg:text-3xl font-medium text-foreground leading-relaxed"
-            speed={30}
-            startAt={500}
+          <TypingStep
+            text={[
+                "Salut et bienvenue 😄 !",
+                "Ingénieur développeur Fullstack orienté BI",
+                "Je suis passionné par le développement web",
+                "La création d'applications desktop avec Nextron (Electron + Next.js)",
+                "Je conçois des applications modernes et performantes",
+                "Je me familiarise avec les bases de données relationnelles et analytiques 〽"
+
+            ]}
+            speed={12}
+            startAt={0}
+            pause={2000}
           />
         </div>
       </motion.div>
